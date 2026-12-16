@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surat Kecil Buat Sayang 🩹</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tulisan tangan natural seperti catatan buku tulis -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Indie+Flower&family=Patrick+Hand&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        desk: '#F3ECE1',
+                        paper: '#FFFDF8',
+                        kraft: '#E4C9A8',
+                        kraftDark: '#C9A882',
+                        ink: '#262322',
+                        inkPen: '#1E242B',
+                        lineBlue: '#C7D8E8',
+                        marginPink: '#E5989B',
+                        tapeYellow: '#F6E298',
+                        tapePink: '#F4C2C2',
+                        tapeMint: '#C5E1D4',
+                        blush: '#F29C9C'
+                    },
+                    fontFamily: {
+                        hand: ['"Patrick Hand"', 'cursive'],
+                        doodle: ['"Indie Flower"', 'cursive'],
+                        script: ['"Caveat"', 'cursive']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Latar meja scrapbook pastel gingham yang cute */
+        
+        body {
+            background-color: #FFF5F7;
+            background-image: linear-gradient(90deg, rgba(244, 194, 194, 0.22) 50%, transparent 50%), linear-gradient(rgba(244, 194, 194, 0.22) 50%, transparent 50%);
+            background-size: 28px 28px;
+            color: #262322;
+            font-family: 'Patrick Hand', cursive;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* Selotip Washi Tape gaya ditempel tangan */
+        
+        .washi-tape {
+            position: relative;
+            background-color: rgba(246, 226, 152, 0.88);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+            border-left: 2px dashed rgba(255, 255, 255, 0.7);
+            border-right: 2px dashed rgba(255, 255, 255, 0.7);
+        }
+        
+        .washi-pink {
+            background-color: rgba(244, 194, 194, 0.88);
+        }
+        
+        .washi-mint {
+            background-color: rgba(197, 225, 212, 0.9);
+        }
+        /* Kertas Buku Tulis Bergaris ala SiDU */
+        
+        .sidu-paper {
+            background-color: #FFFDF8;
+            background-image: /* Garis margin merah ganda di kiri */
+            linear-gradient(90deg, transparent 42px, #E5989B 42px, #E5989B 43.5px, transparent 43.5px, transparent 46px, #E5989B 46px, #E5989B 47px, transparent 47px), /* Garis horizontal buku tulis */
+            linear-gradient(#C7D8E8 1px, transparent 1px);
+            background-size: 100% 100%, 100% 34px;
+            background-position: 0 0, 0 68px;
+            box-shadow: 4px 6px 0px rgba(38, 35, 34, 0.14);
+            border: 2px solid #262322;
+            position: relative;
+        }
+        /* Lubang pinggiran buku tulis di sisi kiri */
+        
+        .sidu-holes {
+            position: absolute;
+            left: 10px;
+            top: 72px;
+            bottom: 24px;
+            width: 22px;
+            background-image: radial-gradient(ellipse 9px 5px at center, #FFF5F7 85%, #D2C7B8 95%, transparent 100%);
+            background-size: 22px 34px;
+            pointer-events: none;
+        }
+        
+        .hand-line {
+            line-height: 34px;
+            font-size: 1.32rem;
+            color: #1E242B;
+        }
+        
+        @media (max-width: 640px) {
+            .sidu-paper {
+                background-image: linear-gradient(90deg, transparent 32px, #E5989B 32px, #E5989B 33.5px, transparent 33.5px, transparent 35.5px, #E5989B 35.5px, #E5989B 36.5px, transparent 36.5px), linear-gradient(#C7D8E8 1px, transparent 1px);
+                background-size: 100% 100%, 100% 32px;
+                background-position: 0 0, 0 64px;
+            }
+            .sidu-holes {
+                left: 6px;
+                top: 68px;
+                width: 18px;
+                background-image: radial-gradient(ellipse 7px 4px at center, #FFF5F7 85%, #D2C7B8 95%, transparent 100%);
+                background-size: 18px 32px;
+            }
+            .hand-line {
+                line-height: 32px;
+                font-size: 1.18rem;
+            }
+        }
+        /* Tombol gaya stiker / kartu kertas buatan tangan */
+        
+        .paper-btn {
+            border: 2px solid #262322;
+            box-shadow: 3px 3px 0px #262322;
+            transition: transform 0.12s ease, box-shadow 0.12s ease;
+        }
+        
+        .paper-btn:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #262322;
+        }
+        
+        .paper-btn:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px #262322;
+        }
+        /* Animasi goyang gemas untuk stiker kucing */
+        
+        @keyframes wiggle {
+            0%,
+            100% {
+                transform: rotate(-2deg);
+            }
+            50% {
+                transform: rotate(2.5deg);
+            }
+        }
+        
+        .doodle-wiggle {
+            animation: wiggle 2.6s ease-in-out infinite;
+        }
+        
+        @keyframes happyBounce {
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            30% {
+                transform: translateY(-10px) rotate(-4deg);
+            }
+            60% {
+                transform: translateY(-5px) rotate(4deg);
+            }
+        }
+        
+        .doodle-happy {
+            animation: happyBounce 0.9s ease-in-out infinite;
+        }
+        
+        @keyframes squishCheek {
+            0% {
+                transform: scale(1, 1);
+            }
+            35% {
+                transform: scale(1.16, 0.84);
+            }
+            70% {
+                transform: scale(0.94, 1.06);
+            }
+            100% {
+                transform: scale(1, 1);
+            }
+        }
+        
+        .cheek-squished {
+            animation: squishCheek 0.38s ease;
+        }
+        /* Roda kaset berputar saat lagu jalan */
+        
+        @keyframes spinReel {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .reel-spinning {
+            animation: spinReel 3s linear infinite;
+        }
+        /* Confetti kertas / hati terbang */
+        
+        .paper-confetti {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: confettiFly 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        
+        @keyframes confettiFly {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--tx)), calc(-50% + var(--ty))) scale(1.15) rotate(var(--rot));
+            }
+        }
+        /* Stiker Lucu Melayang di Pinggir Layar */
+        
+        @keyframes floatSlow {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(-6deg);
+            }
+            50% {
+                transform: translateY(-7px) rotate(6deg);
+            }
+        }
+        
+        .cute-float {
+            animation: floatSlow 3.4s ease-in-out infinite;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center justify-between py-4 px-3 sm:px-5 relative">
+
+    <!-- Stiker Doodle Lucu di Sudut Latar Belakang -->
+    <div class="pointer-events-none select-none fixed top-16 left-3 sm:left-8 text-2xl sm:text-3xl opacity-85 cute-float z-10">🌸</div>
+    <div class="pointer-events-none select-none fixed bottom-20 right-3 sm:right-8 text-2xl sm:text-3xl opacity-85 cute-float z-10" style="animation-delay: 1.2s;">🍓</div>
+    <div class="pointer-events-none select-none fixed top-1/2 left-2 sm:left-6 text-xl sm:text-2xl opacity-75 cute-float z-10" style="animation-delay: 0.6s;">✨</div>
+    <div class="pointer-events-none select-none fixed top-1/3 right-2 sm:right-6 text-xl sm:text-2xl opacity-75 cute-float z-10" style="animation-delay: 1.8s;">🧸</div>
+
+    <!-- Audio Lokal MP3 (sesuai nama file di folder VS Code: lagu.mp3) -->
+    <audio id="localAudio" preload="auto" loop>
+        <source src="./lagu.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Kaset Mini MP3 Player ditempel Washi Tape di Atas -->
+    <header class="w-full max-w-lg flex justify-end mb-3 z-30">
+        <div class="relative bg-[#FFFDF8] border-2 border-ink rounded-2xl px-3.5 py-2 shadow-[3px_4px_0px_#262322] flex items-center gap-2.5 rotate-1">
+            <!-- Washi tape kecil di atas kaset -->
+            <div class="washi-tape washi-pink w-12 h-3.5 -top-2.5 left-1/2 -translate-x-1/2 absolute -rotate-2"></div>
+
+            <!-- Roda Kaset Mini -->
+            <div class="flex items-center gap-1 bg-[#FFE8EC] border border-ink rounded-lg px-1.5 py-1">
+                <svg id="reelLeft" class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+                </svg>
+                <svg id="reelRight" class="w-4 h-4 text-ink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="9"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+                </svg>
+            </div>
+
+            <div class="leading-tight">
+                <p class="text-sm font-bold text-ink">Jangan Cintai Aku Apa Adanya ♫</p>
+                <p id="musicLabel" class="text-xs text-ink/75">Tulus • pencet play yaa</p>
+            </div>
+
+            <button id="musicBtn" type="button" aria-label="Play atau Pause Lagu" class="paper-btn bg-tapeYellow px-2.5 py-1 rounded-xl text-xs font-bold text-ink cursor-pointer">
+                ▶ Play
+            </button>
+        </div>
+    </header>
+
+    <!-- Kontainer Utama -->
+    <main class="w-full max-w-lg flex-1 flex flex-col items-center justify-center my-auto z-20">
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 1: AMPLOP KERTAS COKELAT & STIKER KUCING MEMOHON  -->
+        <!-- ========================================================= -->
+        <section id="envelopeView" class="w-full max-w-md transition-all duration-300">
+            <div class="relative bg-[#FFE8EC] border-2 border-ink rounded-3xl p-6 sm:p-7 shadow-[5px_6px_0px_#262322] text-center">
+
+                <!-- Selotip Washi Tape di sudut kiri atas & kanan bawah amplop -->
+                <div class="washi-tape w-20 h-5 -top-2.5 -left-3 absolute -rotate-12"></div>
+                <div class="washi-tape washi-mint w-20 h-5 -bottom-2.5 -right-3 absolute -rotate-12"></div>
+
+                <!-- Label Alamat di Amplop -->
+                <div class="inline-block bg-paper border-2 border-ink rounded-2xl px-5 py-1.5 -rotate-1 shadow-[2px_3px_0px_#262322] mb-4">
+                    <span class="text-xs text-ink/70 block">special buat kesayangan aku:</span>
+                    <span class="font-script text-3xl font-bold text-ink">Sayangku 🤍🌷</span>
+                </div>
+
+                <!-- Stiker Doodle Kucing Putih Pegang Papan Maaf -->
+                <div class="my-3 flex flex-col items-center doodle-wiggle">
+                    <div class="bg-paper border-2 border-ink rounded-3xl p-4 shadow-[3px_4px_0px_#262322] inline-block relative">
+                        <!-- Stiker Pita Pink di pojok kotak kucing -->
+                        <span class="absolute -top-3 -right-2 text-2xl rotate-12 select-none">🎀</span>
+                        <svg class="w-44 h-40 mx-auto" viewBox="0 0 200 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Telinga Kiri & Kanan -->
+                            <path d="M56 62 L46 26 L80 46 Z" fill="#FFFDF8" stroke="#262322" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M58 55 L52 34 L73 47 Z" fill="#F4C2C2"/>
+                            <path d="M144 62 L154 26 L120 46 Z" fill="#FFFDF8" stroke="#262322" stroke-width="3" stroke-linejoin="round"/>
+                            <path d="M142 55 L148 34 L127 47 Z" fill="#F4C2C2"/>
+                            
+                            <!-- Kepala & Badan Kucing -->
+                            <path d="M46 82 C46 50, 154 50, 154 82 C154 114, 146 135, 100 135 C54 135, 46 114, 46 82 Z" fill="#FFFDF8" stroke="#262322" stroke-width="3"/>
+                            
+                            <!-- Alis Sedih Memohon -->
+                            <path d="M66 68 Q75 63 83 69" stroke="#262322" stroke-width="2.5" stroke-linecap="round"/>
+                            <path d="M134 68 Q125 63 117 69" stroke="#262322" stroke-width="2.5" stroke-linecap="round"/>
+
+                            <!-- Mata Besar Berkaca-kaca -->
+                            <circle cx="76" cy="82" r="8.5" fill="#262322"/>
+                            <circle cx="73.5" cy="79" r="3" fill="#FFFFFF"/>
+                            <circle cx="79" cy="84.5" r="1.5" fill="#FFFFFF"/>
+
+                            <circle cx="124" cy="82" r="8.5" fill="#262322"/>
+                            <circle cx="121.5" cy="79" r="3" fill="#FFFFFF"/>
+                            <circle cx="127" cy="84.5" r="1.5" fill="#FFFFFF"/>
+
+                            <!-- Pipi Merona -->
+                            <ellipse cx="62" cy="94" rx="8" ry="4.5" fill="#F29C9C" opacity="0.75"/>
+                            <ellipse cx="138" cy="94" rx="8" ry="4.5" fill="#F29C9C" opacity="0.75"/>
+
+                            <!-- Hidung & Mulut Kucing 'w' Sedih -->
+                            <path d="M97 90 L103 90 L100 94 Z" fill="#F29C9C" stroke="#262322" stroke-width="1.5"/>
+                            <path d="M91 98 Q95.5 94 100 98 Q104.5 94 109 98" stroke="#262322" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+
+                            <!-- Papan Tulisan yang Dipegang -->
+                            <rect x="26" y="114" width="148" height="46" rx="8" fill="#F6E298" stroke="#262322" stroke-width="3"/>
+                            <text x="100" y="135" text-anchor="middle" fill="#262322" font-family="Patrick Hand, cursive" font-size="16" font-weight="bold">maafin aku yaa</text>
+                            <text x="100" y="152" text-anchor="middle" fill="#262322" font-family="Patrick Hand, cursive" font-size="16" font-weight="bold">sayang :( 🩹</text>
+
+                            <!-- Tangan Kucing Pegang Papan -->
+                            <circle cx="44" cy="122" r="9" fill="#FFFDF8" stroke="#262322" stroke-width="2.8"/>
+                            <circle cx="156" cy="122" r="9" fill="#FFFDF8" stroke="#262322" stroke-width="2.8"/>
+                        </svg>
+                    </div>
+                </div>
+
+                <p class="text-base text-ink mt-2 mb-5 px-2 leading-snug">
+                    Aku bikin ini khusus buat kamu. Dibaca pelan-pelan ya sayang...
+                </p>
+
+                <!-- Tombol Buka Surat -->
+                <button id="openBtn" type="button" class="paper-btn bg-tapePink hover:bg-[#f0b2b2] text-ink font-bold text-lg px-7 py-3 rounded-xl cursor-pointer inline-flex items-center gap-2">
+                    <span>💌 Buka Suratnya</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- HALAMAN 2: KERTAS BUKU TULIS SIDU & INTERAKSI LUCU         -->
+        <!-- ========================================================= -->
+        <section id="letterView" class="hidden w-full space-y-6 pb-6">
+
+            <!-- Kertas Buku Tulis Bergaris SiDU -->
+            <article class="sidu-paper rounded-2xl pt-3 pb-7 pl-12 pr-4 sm:pl-14 sm:pr-7">
+                <!-- Washi tape penghias atas kertas -->
+                <div class="washi-tape washi-pink w-24 h-4 -top-2 left-1/2 -translate-x-1/2 absolute -rotate-1"></div>
+                <!-- Stiker pita cute di pojok kanan atas -->
+                <span class="absolute -top-3.5 right-3 text-2xl rotate-12 select-none">🎀</span>
+
+                <!-- Lubang binder buku tulis kiri -->
+                <div class="sidu-holes"></div>
+
+                <!-- Isi Surat Tulisan Tangan (Natural & Santai) -->
+                <div class="space-y-4">
+                    <p class="hand-line">
+                        Aku minta maaf banget atas kesalahan aku yang semalem marah atau nyakitin hati kamu sampe bikin kamu nangis aku bener bener ga kepikiran buat marah ataupun kesel, maafin aku ketika mood aku ga baik malah kebawa ke kamu aku beneran sayang banget samaa
+                        kamu dan cinta banget sama kamu.
+                    </p>
+
+                    <p class="hand-line">
+                        aku ga mau kehilangan kamu maafin akuu terkadang sikap aku bikin kamu sakit ataupun capek.
+                    </p>
+
+                    <p class="hand-line">
+                        aku beneran se sayang itu samaa kamuu maafin cowo kamu ini yaa udah buat kamu sakit hati.
+                    </p>
+
+                    <p class="hand-line">
+                        semalem pas tau kamu nangis gara-gara sikap aku, aku nyesel banget. harusnya aku yang bikin kamu ketawa terus, bukan malah bikin kamu sedih kayak gini.
+                    </p>
+
+                    <p class="hand-line">
+                        aku janji bakal belajar nahan ego lagi, ga gampang kebawa emosi kalau lagi capek, dan lebih dengerin cerita kamu. makasih ya sayang udah selalu sabar ngadepin aku selama ini.
+                    </p>
+
+                    <p class="hand-line">
+                        buat aku, kamu tuh rumah paling nyaman tempat aku pulang. ga ada satu pun hal di dunia ini yang sebanding sama senyum dan bahagianya kamu. aku pengen terus ada di samping kamu, nemenin hari-hari kamu, dan bikin lebih banyak kenangan manis bareng kamu.
+                    </p>
+
+                    <p class="hand-line">
+                        it's okay kalo emang kamu butuh waktu sendiri dulu ini juga gara-gara kesalahan aku. aku bakal tetep nungguin kamu sampe hati kamu beneran tenang dan siap buat ngobrol sama aku lagi.
+                    </p>
+
+                    <!-- Penutup: i LOVE You sayang + 3 hati sketsa pulpen + watermark SiDU -->
+                    <div class="pt-2 flex flex-col items-end pr-1 relative">
+                        <p class="font-script text-3xl sm:text-4xl font-bold text-ink tracking-wide mb-1">
+                            i LOVE You sayang
+                        </p>
+
+                        <div class="flex items-center gap-2 relative">
+                            <!-- Watermark tipis SiDU di belakang hati kanan -->
+                            <span class="font-sans font-extrabold text-sm tracking-tight text-[#E5989B]/65 select-none absolute -bottom-1 right-1 pointer-events-none">
+                                SiDU
+                            </span>
+
+                            <!-- 3 Sketsa Hati Garis Hitam Tulisan Tangan -->
+                            <svg class="w-9 h-9 text-ink relative z-10" viewBox="0 0 40 40" fill="none">
+                                <path d="M20 34 C19 32, 6 22, 6 13 C6 8, 10 5, 14 5 C17 5, 19 7, 20 9.5 C21 7, 23 5, 26 5 C30 5, 34 8, 34 13 C34 22, 21 32, 20 34 Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <svg class="w-9 h-9 text-ink relative z-10 -mt-1" viewBox="0 0 40 40" fill="none">
+                                <path d="M20 35 C18.5 32.5, 5 22, 5 12.5 C5 7.5, 9.5 4.5, 14 5 C17 5.3, 19 7.5, 20 10 C21 7.5, 23.5 5, 26.5 5 C31 5, 35 8, 35 13 C35 22.5, 21.5 32.5, 20 35 Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                            <svg class="w-9 h-9 text-ink relative z-10" viewBox="0 0 40 40" fill="none">
+                                <path d="M20 34.5 C19 32, 6 21.5, 6 12.5 C6 7.5, 10 5, 14.5 5 C17.5 5, 19 7.2, 20 9.5 C21 7.2, 23 5, 26 5 C30.5 5, 34 8, 34 13 C34 22, 21 32, 20 34.5 Z" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- ========================================================= -->
+            <!-- GALERI POLAROID KENANGAN KITA BERDUA (TANPA CAPTION)      -->
+            <!-- ========================================================= -->
+            <section class="relative bg-[#FFE8EC] border-2 border-ink rounded-3xl p-4 sm:p-5 shadow-[4px_5px_0px_#262322]">
+                <div class="washi-tape w-20 h-4 -top-2 left-1/2 -translate-x-1/2 absolute -rotate-1"></div>
+                <span class="absolute -top-3 left-4 text-xl -rotate-12 select-none">🐾</span>
+                <span class="absolute -top-3 right-4 text-xl rotate-12 select-none">🌷</span>
+
+                <div class="text-center mb-4">
+                    <span class="inline-block bg-paper border-2 border-ink rounded-full px-4 py-1 text-sm font-bold text-ink shadow-[2px_2px_0px_#262322]">
+                        📸 Kita Berdua 🤍
+                    </span>
+                </div>
+
+                <!-- Grid Foto Polaroid Polos Tanpa Caption (sesuai nama file foto1.jpg - foto6.jpg) -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+                    <!-- Foto 1 -->
+                    <button type="button" onclick="openPhotoModal(this)" class="group relative bg-paper p-2 pb-4 border-2 border-ink rounded-xl shadow-[2px_3px_0px_#262322] -rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all cursor-pointer">
+                        <div class="washi-tape washi-mint w-10 h-2.5 -top-1.5 left-1/2 -translate-x-1/2 absolute rotate-2"></div>
+                        <div class="aspect-square w-full overflow-hidden rounded-lg border border-ink/20 bg-desk">
+                            <img src="foto1.jpg"
+                                onerror="this.src='https://placehold.co/400x400/F6E298/262322?text=1'"
+                                alt="Foto berdua 1" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </button>
+
+                    <!-- Foto 2 -->
+                    <button type="button" onclick="openPhotoModal(this)" class="group relative bg-paper p-2 pb-4 border-2 border-ink rounded-xl shadow-[2px_3px_0px_#262322] rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all cursor-pointer">
+                        <div class="washi-tape w-10 h-2.5 -top-1.5 left-1/2 -translate-x-1/2 absolute -rotate-2"></div>
+                        <div class="aspect-square w-full overflow-hidden rounded-lg border border-ink/20 bg-desk">
+                            <img src="foto2.jpg"
+                                onerror="this.src='https://placehold.co/400x400/F4C2C2/262322?text=2'"
+                                alt="Foto berdua 2" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </button>
+
+                    <!-- Foto 3 -->
+                    <button type="button" onclick="openPhotoModal(this)" class="group relative bg-paper p-2 pb-4 border-2 border-ink rounded-xl shadow-[2px_3px_0px_#262322] -rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all cursor-pointer">
+                        <div class="washi-tape washi-pink w-10 h-2.5 -top-1.5 left-1/2 -translate-x-1/2 absolute rotate-1"></div>
+                        <div class="aspect-square w-full overflow-hidden rounded-lg border border-ink/20 bg-desk">
+                            <img src="foto3.jpg"
+                                onerror="this.src='https://placehold.co/400x400/C5E1D4/262322?text=3'"
+                                alt="Foto berdua 3" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </button>
+
+                    <!-- Foto 4 -->
+                    <button type="button" onclick="openPhotoModal(this)" class="group relative bg-paper p-2 pb-4 border-2 border-ink rounded-xl shadow-[2px_3px_0px_#262322] rotate-1 hover:rotate-0 hover:scale-[1.02] transition-all cursor-pointer">
+                        <div class="washi-tape w-10 h-2.5 -top-1.5 left-1/2 -translate-x-1/2 absolute -rotate-1"></div>
+                        <div class="aspect-square w-full overflow-hidden rounded-lg border border-ink/20 bg-desk">
+                            <img src="foto4.jpg"
+                                onerror="this.src='https://placehold.co/400x400/F6E298/262322?text=4'"
+                                alt="Foto berdua 4" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </button>
+
+                    <!-- Foto 5 -->
+                    <button type="button" onclick="openPhotoModal(this)" class="group relative bg-paper p-2 pb-4 border-2 border-ink rounded-xl shadow-[2px_3px_0px_#262322] -rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all cursor-pointer">
+                        <div class="washi-tape washi-mint w-10 h-2.5 -top-1.5 left-1/2 -translate-x-1/2 absolute rotate-2"></div>
+                        <div class="aspect-square w-full overflow-hidden rounded-lg border border-ink/20 bg-desk">
+                            <img src="foto5.jpg"
+                                onerror="this.src='https://placehold.co/400x400/F4C2C2/262322?text=5'"
+                                alt="Foto berdua 5" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </button>
+
+                    <!-- Foto 6 (Photobooth) -->
+                    <button type="button" onclick="openPhotoModal(this)" class="group relative bg-paper p-2 pb-4 border-2 border-ink rounded-xl shadow-[2px_3px_0px_#262322] rotate-2 hover:rotate-0 hover:scale-[1.02] transition-all cursor-pointer">
+                        <div class="washi-tape washi-pink w-10 h-2.5 -top-1.5 left-1/2 -translate-x-1/2 absolute -rotate-2"></div>
+                        <div class="aspect-square w-full overflow-hidden rounded-lg border border-ink/20 bg-desk">
+                            <img src="foto6.jpg"
+                                onerror="this.src='https://placehold.co/400x400/C5E1D4/262322?text=6'"
+                                alt="Foto berdua 6" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-300">
+                        </div>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- KOTAK INTERAKSI LUCU DI BAWAH SURAT                       -->
+            <!-- ========================================================= -->
+            <div class="relative bg-paper border-2 border-ink rounded-3xl p-5 shadow-[4px_5px_0px_#262322] space-y-4">
+                <!-- Washi tape penghias kotak interaksi -->
+                <div class="washi-tape washi-mint w-16 h-4 -top-2 left-6 absolute -rotate-3"></div>
+                <div class="washi-tape washi-pink w-16 h-4 -top-2 right-6 absolute rotate-3"></div>
+
+                <!-- Karakter Doodle Reaktif & Tombol Cubit Pipi -->
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 bg-[#FAF4E8] border-2 border-dashed border-ink/40 rounded-xl p-3.5">
+                    <div class="flex items-center gap-3">
+                        <!-- Avatar Doodle Beruang yang bisa dicubit -->
+                        <div id="doodleAvatar" class="w-16 h-16 shrink-0 bg-paper border-2 border-ink rounded-full flex items-center justify-center shadow-[2px_2px_0px_#262322] select-none">
+                            <svg id="avatarSvg" class="w-14 h-14" viewBox="0 0 80 80" fill="none">
+                                <circle cx="22" cy="22" r="9" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                                <circle cx="58" cy="22" r="9" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                                <circle cx="40" cy="44" r="24" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                                <ellipse cx="40" cy="49" rx="9" ry="7" fill="#FFFDF8"/>
+                                <!-- Mata memohon -->
+                                <circle cx="31" cy="39" r="3.5" fill="#262322"/>
+                                <circle cx="30" cy="38" r="1.2" fill="#FFF"/>
+                                <circle cx="49" cy="39" r="3.5" fill="#262322"/>
+                                <circle cx="48" cy="38" r="1.2" fill="#FFF"/>
+                                <!-- Pipi merah -->
+                                <circle cx="24" cy="46" r="4" fill="#F29C9C" opacity="0.8"/>
+                                <circle cx="56" cy="46" r="4" fill="#F29C9C" opacity="0.8"/>
+                                <!-- Hidung & mulut -->
+                                <circle cx="40" cy="46" r="2.2" fill="#262322"/>
+                                <path d="M36 52 Q40 49 44 52" stroke="#262322" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <p id="doodleSpeech" class="text-base font-bold text-ink leading-snug">
+                                "Kalo masih kesel, cubit pipi aku aja sepuasnya..."
+                            </p>
+                            <p class="text-xs text-ink/70 mt-0.5">Biar kesel kamu berkurang dikit 🤏</p>
+                        </div>
+                    </div>
+
+                    <button id="pinchBtn" type="button" class="paper-btn bg-tapeYellow hover:bg-[#f2d879] text-ink font-bold text-sm px-3.5 py-2 rounded-xl shrink-0 cursor-pointer">
+                        🤏 Cubit Pipi Aku (<span id="pinchCount">0</span>x)
+                    </button>
+                </div>
+
+                <!-- Pertanyaan Utama -->
+                <div class="text-center pt-1">
+                    <h2 class="text-lg font-bold text-ink">Sekarang gimana sayang? Udah baikan belum? 🥺</h2>
+                </div>
+
+                <!-- Dua Tombol Pilihan Utama -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button id="forgiveBtn" type="button" class="paper-btn bg-tapePink hover:bg-[#efadad] text-ink font-bold text-base py-3 px-4 rounded-xl cursor-pointer">
+                        Aku Maafin 🤍
+                    </button>
+
+                    <button id="sulkingBtn" type="button" class="paper-btn bg-desk hover:bg-[#e5dac8] text-ink font-bold text-base py-3 px-4 rounded-xl cursor-pointer">
+                        Butuh Waktu Dulu 🌷
+                    </button>
+                </div>
+
+                <!-- Area Pesan Balasan / Kupon Jajan Gratis -->
+                <div id="feedbackArea" class="hidden pt-1"></div>
+
+                <!-- Tombol Lipat Kembali Surat -->
+                <div class="text-center pt-2">
+                    <button id="foldBackBtn" type="button" class="text-xs text-ink/70 hover:text-ink underline decoration-dashed underline-offset-4 cursor-pointer">
+                        ↩ Lipat lagi suratnya ke amplop
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Catatan kaki sederhana -->
+    <footer class="text-center text-xs text-ink/65 pt-3 pb-1">
+        Dibuat khusus buat sayangku 🤍
+    </footer>
+
+    <!-- Modal Lightbox untuk Memperbesar Foto (Tanpa Caption) -->
+    <div id="photoModal" class="fixed inset-0 z-50 hidden bg-ink/70 backdrop-blur-xs flex items-center justify-center p-4" onclick="closePhotoModal()">
+        <div class="relative bg-paper border-2 border-ink rounded-3xl p-3 sm:p-4 max-w-md w-full shadow-[5px_6px_0px_#262322]" onclick="event.stopPropagation()">
+            <div class="washi-tape washi-pink w-16 h-4 -top-2 left-1/2 -translate-x-1/2 absolute -rotate-2"></div>
+            <button type="button" onclick="closePhotoModal()" aria-label="Tutup foto" class="paper-btn bg-tapeYellow text-ink font-bold text-xs px-3 py-1 rounded-xl absolute -top-3 -right-2 cursor-pointer">
+                ✕ Tutup
+            </button>
+            <div class="max-h-[75vh] overflow-hidden rounded-2xl border border-ink/20 bg-desk flex items-center justify-center">
+                <img id="modalImg" src="" alt="Preview Foto" class="w-full h-auto max-h-[73vh] object-contain">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Fungsi Buka & Tutup Lightbox Foto
+        function openPhotoModal(btnEl) {
+            const img = btnEl.querySelector('img');
+            const modal = document.getElementById('photoModal');
+            document.getElementById('modalImg').src = img.src;
+            modal.classList.remove('hidden');
+        }
+
+        function closePhotoModal() {
+            document.getElementById('photoModal').classList.add('hidden');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Elemen Kontrol Musik
+            const localAudio = document.getElementById('localAudio');
+            const musicBtn = document.getElementById('musicBtn');
+            const musicLabel = document.getElementById('musicLabel');
+            const reelLeft = document.getElementById('reelLeft');
+            const reelRight = document.getElementById('reelRight');
+
+            // Elemen Halaman
+            const envelopeView = document.getElementById('envelopeView');
+            const letterView = document.getElementById('letterView');
+            const openBtn = document.getElementById('openBtn');
+            const foldBackBtn = document.getElementById('foldBackBtn');
+
+            // Elemen Interaksi Lucu
+            const pinchBtn = document.getElementById('pinchBtn');
+            const pinchCountEl = document.getElementById('pinchCount');
+            const doodleAvatar = document.getElementById('doodleAvatar');
+            const avatarSvg = document.getElementById('avatarSvg');
+            const doodleSpeech = document.getElementById('doodleSpeech');
+
+            const forgiveBtn = document.getElementById('forgiveBtn');
+            const sulkingBtn = document.getElementById('sulkingBtn');
+            const feedbackArea = document.getElementById('feedbackArea');
+
+            let isPlaying = false;
+            let useMusicBoxFallback = false;
+            let audioCtx = null;
+            let melodyTimer = null;
+            let pinchCount = 0;
+            let sulkClickCount = 0;
+
+            // Variasi SVG Ekspresi Beruang Doodle
+            const svgPleading = `
+                <circle cx="22" cy="22" r="9" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                <circle cx="58" cy="22" r="9" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                <circle cx="40" cy="44" r="24" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                <ellipse cx="40" cy="49" rx="9" ry="7" fill="#FFFDF8"/>
+                <circle cx="31" cy="39" r="3.5" fill="#262322"/><circle cx="30" cy="38" r="1.2" fill="#FFF"/>
+                <circle cx="49" cy="39" r="3.5" fill="#262322"/><circle cx="48" cy="38" r="1.2" fill="#FFF"/>
+                <circle cx="24" cy="46" r="4" fill="#F29C9C" opacity="0.8"/>
+                <circle cx="56" cy="46" r="4" fill="#F29C9C" opacity="0.8"/>
+                <circle cx="40" cy="46" r="2.2" fill="#262322"/>
+                <path d="M36 52 Q40 49 44 52" stroke="#262322" stroke-width="2" stroke-linecap="round"/>
+            `;
+
+            const svgPinched = `
+                <circle cx="22" cy="22" r="9" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                <circle cx="58" cy="22" r="9" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                <circle cx="40" cy="44" r="24" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                <ellipse cx="40" cy="49" rx="9" ry="7" fill="#FFFDF8"/>
+                <path d="M27 37 L34 40 L27 43" stroke="#262322" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M53 37 L46 40 L53 43" stroke="#262322" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="23" cy="46" r="5.5" fill="#F29C9C" opacity="0.95"/>
+                <circle cx="57" cy="46" r="5.5" fill="#F29C9C" opacity="0.95"/>
+                <circle cx="40" cy="46" r="2.2" fill="#262322"/>
+                <ellipse cx="40" cy="52" rx="3" ry="3.5" fill="#F29C9C" stroke="#262322" stroke-width="1.8"/>
+            `;
+
+            const svgHappy = `
+                <circle cx="22" cy="22" r="9" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                <circle cx="58" cy="22" r="9" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                <circle cx="40" cy="44" r="24" fill="#E4C9A8" stroke="#262322" stroke-width="2.5"/>
+                <ellipse cx="40" cy="49" rx="9" ry="7" fill="#FFFDF8"/>
+                <path d="M27 40 Q31 34 35 40" stroke="#262322" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <path d="M45 40 Q49 34 53 40" stroke="#262322" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+                <circle cx="24" cy="46" r="4.5" fill="#F29C9C" opacity="0.9"/>
+                <circle cx="56" cy="46" r="4.5" fill="#F29C9C" opacity="0.9"/>
+                <circle cx="40" cy="46" r="2.2" fill="#262322"/>
+                <path d="M34 50 Q40 57 46 50" stroke="#262322" stroke-width="2.3" stroke-linecap="round" fill="none"/>
+            `;
+
+            // Melodi Kotak Musik Cadangan HANYA jika file lagu.mp3 tidak ditemukan
+            function startMusicBoxFallback() {
+                try {
+                    if (!audioCtx) {
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        audioCtx = new AudioCtx();
+                    }
+                    if (audioCtx.state === 'suspended') {
+                        audioCtx.resume();
+                    }
+
+                    const melody = [
+                        523.25, 659.25, 783.99, 659.25,
+                        587.33, 698.46, 880.00, 698.46,
+                        523.25, 659.25, 783.99, 987.77,
+                        880.00, 783.99, 659.25, 587.33
+                    ];
+                    let idx = 0;
+
+                    const tick = () => {
+                        if (!isPlaying || !useMusicBoxFallback) return;
+                        const now = audioCtx.currentTime;
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(melody[idx % melody.length], now);
+
+                        gain.gain.setValueAtTime(0.0001, now);
+                        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.05);
+                        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
+
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now);
+                        osc.stop(now + 1.3);
+                        idx++;
+                    };
+
+                    tick();
+                    clearInterval(melodyTimer);
+                    melodyTimer = setInterval(tick, 650);
+                } catch (e) {
+                    console.warn('Audio tidak didukung:', e);
+                }
+            }
+
+            function stopMusicBoxFallback() {
+                clearInterval(melodyTimer);
+            }
+
+            function setMusicUI(playing, isFallback = false) {
+                isPlaying = playing;
+                if (playing) {
+                    musicBtn.textContent = '⏸ Pause';
+                    musicLabel.textContent = isFallback ? 'melodi kotak musik ♫' : 'Tulus • lagi diputar ♫';
+                    reelLeft.classList.add('reel-spinning');
+                    reelRight.classList.add('reel-spinning');
+                } else {
+                    musicBtn.textContent = '▶ Play';
+                    musicLabel.textContent = 'Tulus • dijeda';
+                    reelLeft.classList.remove('reel-spinning');
+                    reelRight.classList.remove('reel-spinning');
+                }
+            }
+
+            function playAudio() {
+                if (useMusicBoxFallback) {
+                    isPlaying = true;
+                    startMusicBoxFallback();
+                    setMusicUI(true, true);
+                    return;
+                }
+
+                localAudio.volume = 1.0;
+                const playPromise = localAudio.play();
+
+                if (playPromise !== undefined) {
+                    playPromise.then(() => {
+                        setMusicUI(true, false);
+                    }).catch(() => {
+                        // Hanya pakai kotak musik jika file lagu.mp3 benar-benar tidak ada di folder
+                        useMusicBoxFallback = true;
+                        isPlaying = true;
+                        startMusicBoxFallback();
+                        setMusicUI(true, true);
+                    });
+                }
+            }
+
+            function pauseAudio() {
+                if (useMusicBoxFallback) {
+                    isPlaying = false;
+                    stopMusicBoxFallback();
+                    setMusicUI(false, true);
+                } else {
+                    localAudio.pause();
+                    setMusicUI(false, false);
+                }
+            }
+
+            musicBtn.addEventListener('click', () => {
+                if (isPlaying) {
+                    pauseAudio();
+                } else {
+                    playAudio();
+                }
+            });
+
+            // Confetti Hati Kertas Warna-Warni
+            function launchConfetti(x, y, total = 18) {
+                const items = ['❤️', '🤍', '🩹', '✨', '🌷', '🧸'];
+                for (let i = 0; i < total; i++) {
+                    const span = document.createElement('span');
+                    span.className = 'paper-confetti text-xl select-none';
+                    span.textContent = items[Math.floor(Math.random() * items.length)];
+
+                    const angle = (Math.PI * 2 * i) / total + (Math.random() - 0.5) * 0.4;
+                    const dist = 60 + Math.random() * 110;
+                    const tx = Math.cos(angle) * dist;
+                    const ty = Math.sin(angle) * dist - 40;
+                    const rot = (Math.random() - 0.5) * 180;
+
+                    span.style.left = `${x}px`;
+                    span.style.top = `${y}px`;
+                    span.style.setProperty('--tx', `${tx}px`);
+                    span.style.setProperty('--ty', `${ty}px`);
+                    span.style.setProperty('--rot', `${rot}deg`);
+
+                    document.body.appendChild(span);
+                    setTimeout(() => span.remove(), 1700);
+                }
+            }
+
+            // 1. Buka Amplop -> Tampilkan Surat & Mulai Musik
+            openBtn.addEventListener('click', () => {
+                const rect = openBtn.getBoundingClientRect();
+                launchConfetti(rect.left + rect.width / 2, rect.top, 14);
+
+                if (!isPlaying) {
+                    playAudio();
+                }
+
+                envelopeView.classList.add('hidden');
+                letterView.classList.remove('hidden');
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // Lipat Kembali Surat
+            foldBackBtn.addEventListener('click', () => {
+                letterView.classList.add('hidden');
+                envelopeView.classList.remove('hidden');
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+
+            // 2. Interaksi Lucu: Tombol Cubit Pipi Aku
+            const pinchReactions = [
+                '"Aduhh sakit dikit tapi gapapa asal kamu ga ngambek!"',
+                '"Pipi aku udah merah nihh, cubit lagi kalo masih kesel 🥺"',
+                '"Ampun sayanggg melar pipi akuuu 😭❤️"',
+                '"Yahhh pipi aku penyok sebelah gara-gara kamu cubit!"',
+                '"Udah 5x lebih nih, berarti keselnya udah berkurang yaa? hehe"'
+            ];
+
+            pinchBtn.addEventListener('click', () => {
+                pinchCount++;
+                pinchCountEl.textContent = pinchCount;
+
+                doodleAvatar.classList.remove('cheek-squished', 'doodle-happy');
+                void doodleAvatar.offsetWidth;
+                doodleAvatar.classList.add('cheek-squished');
+
+                avatarSvg.innerHTML = svgPinched;
+                const msgIdx = Math.min(pinchCount - 1, pinchReactions.length - 1);
+                doodleSpeech.textContent = pinchReactions[msgIdx];
+
+                const rect = pinchBtn.getBoundingClientRect();
+                launchConfetti(rect.left + rect.width / 2, rect.top, 6);
+
+                setTimeout(() => {
+                    avatarSvg.innerHTML = svgPleading;
+                }, 1100);
+            });
+
+            // 3. Tombol: Aku Maafin 🤍
+            forgiveBtn.addEventListener('click', () => {
+                const rect = forgiveBtn.getBoundingClientRect();
+                launchConfetti(rect.left + rect.width / 2, rect.top, 26);
+
+                doodleAvatar.classList.remove('cheek-squished');
+                doodleAvatar.classList.add('doodle-happy');
+                avatarSvg.innerHTML = svgHappy;
+                doodleSpeech.textContent = '"YEAYYY! Makasih banyak sayangkuuu!! I love you!!"';
+
+                feedbackArea.classList.remove('hidden');
+                feedbackArea.innerHTML = `
+                    <div class="bg-[#FFE8EC] border-2 border-dashed border-ink rounded-2xl p-4 relative mt-2 text-center space-y-2">
+                        <span class="inline-block bg-paper border border-ink text-xs font-bold px-3 py-0.5 rounded-full -rotate-1">
+                            💌 PESAN MANIS BUAT KAMU
+                        </span>
+                        <h3 class="text-xl font-bold text-ink">Makasih udah maafin cowo kamu yang nyebelin ini 🤍</h3>
+                        <p class="text-base text-ink/90 leading-snug">
+                            Tau ga sih, dunia aku tuh sepi banget kalau kamu lagi ngambek. Senyum kamu itu obat paling ampuh buat aku, jadi jangan lama-lama ya cemberutnya. Aku bersyukur banget punya kamu, i love you more than anything sayangkuuu! 🌷✨
+                        </p>
+                    </div>
+                `;
+            });
+
+            // 4. Tombol: Butuh Waktu Dulu 🌷
+            const sulkResponses = [{
+                speech: '"Aku ngerti kok sayang, ambil waktu kamu dulu pelan-pelan ya..."',
+                title: 'Gapapa banget sayang 🌷',
+                desc: 'Ambil waktu kamu dulu buat nenangin hati ya. Aku ga bakal maksa, aku tetep di sini nungguin kamu sampe hati kamu enakan lagi.'
+            }, {
+                speech: '"Kalau nanti udah agak enakan, aku bawain jajanan kesukaan kamu ya?"',
+                title: 'Pelan-pelan aja ya sayang 🍦',
+                desc: 'Kapanpun kamu udah siap cerita, ngomel-ngomel ke aku, atau mau ngobrol lagi, bilang aja ya. Aku sayang banget sama kamu 🤍'
+            }];
+
+            sulkingBtn.addEventListener('click', () => {
+                const rect = sulkingBtn.getBoundingClientRect();
+                launchConfetti(rect.left + rect.width / 2, rect.top, 8);
+
+                doodleAvatar.classList.remove('doodle-happy');
+                avatarSvg.innerHTML = svgPleading;
+
+                const current = sulkResponses[Math.min(sulkClickCount, sulkResponses.length - 1)];
+                sulkClickCount++;
+
+                doodleSpeech.textContent = current.speech;
+
+                feedbackArea.classList.remove('hidden');
+                feedbackArea.innerHTML = `
+                    <div class="bg-tapeMint/45 border-2 border-ink rounded-xl p-4 mt-2 text-center space-y-1.5">
+                        <h3 class="text-lg font-bold text-ink">${current.title}</h3>
+                        <p class="text-sm text-ink/85 leading-snug">${current.desc}</p>
+                    </div>
+                `;
+            });
+        });
+    </script>
+</body>
+
+</html>
